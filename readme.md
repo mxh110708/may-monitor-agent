@@ -49,4 +49,10 @@ Token 绑定指定节点，不能与其他安装共享，也不是管理员密�
 
 使用 Go 1.27.3 和 `go.sum`，先运行 `go mod verify` 及相关测试；详细开发流程见[运维与构建](docs/OPERATIONS.zh-CN.md)。默认安全工作流仅测试与编译，不自动发行或部署。`fake_agent.py` 是测试夹具，不用于生产指标或长测替代。
 
-本项目源自 [Komari Agent](https://github.com/komari-monitor/komari-agent)，保留上游模块／协议技术名、版权和 [LICENSE](LICENSE)。上游安装脚本与发行工作流是停用的历史参考。反馈附版本、系统、时间和脱敏错误，不上传 Token 或完整启动配置。
+反馈附版本、系统、时间和脱敏错误，不上传 Token 或完整启动配置。
+
+## 上游与许可
+
+May Monitor Agent 源自 [Komari Agent](https://github.com/komari-monitor/komari-agent)，以独立 GitHub 仓库维护，不属于上游的 fork 网络。上游变更按需审查采用，不自动同步或跟随发行。
+
+保留上游提交历史、模块／协议技术名、版权和 [LICENSE](LICENSE)。上游安装脚本与发行工作流是停用的历史参考；独立建库不改变代码来源或许可要求。

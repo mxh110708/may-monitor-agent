@@ -41,4 +41,8 @@ Change endpoints/tokens through a scoped maintenance operation with a snapshot a
 
 Use Go 1.27.3 and locked module sums for development. Tests, simulated agents and cross-compilation have distinct evidence limits. See [SECURITY.md](SECURITY.md), [CHANGELOG](CHANGELOG.md) and [release notes](RELEASE-0.1.0.md).
 
-Derived from [Komari Agent](https://github.com/komari-monitor/komari-agent), with retained module/protocol identifiers and [license](LICENSE). Historical upstream installers and publishing workflows remain inactive references.
+## Upstream and licensing
+
+May Monitor Agent is derived from [Komari Agent](https://github.com/komari-monitor/komari-agent) and maintained in a standalone GitHub repository outside its fork network. Upstream changes are reviewed and adopted as needed, without automatic synchronization or release adoption.
+
+Upstream commit history, copyright, module/protocol identifiers and [LICENSE](LICENSE) are retained. Historical upstream installers and publishing workflows remain inactive references. Creating a standalone repository does not change the source attribution or licensing obligations.
