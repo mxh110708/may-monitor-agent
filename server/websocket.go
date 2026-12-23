@@ -33,6 +33,15 @@ const (
 	v2SeenEventLimit = 4096
 )
 
+// minPositiveInterval 将定时器间隔钳制为至少 1（单位由调用方决定：秒或分钟），
+// 避免配置为 0 或负数时 time.NewTicker / time.NewTimer 对非正 Duration panic。
+func minPositiveInterval(v int) int {
+	if v <= 0 {
+		return 1
+	}
+	return v
+}
+
 func EstablishWebSocketConnection(onRestartRequired func()) {
 	var conn *ws.SafeConn
 	defer func() {
@@ -77,7 +86,7 @@ func EstablishWebSocketConnection(onRestartRequired func()) {
 						log.Println("Failed to connect to WebSocket:", err)
 					}
 					retry++
-					time.Sleep(time.Duration(flags.ReconnectInterval) * time.Second)
+					time.Sleep(time.Duration(minPositiveInterval(flags.ReconnectInterval)) * time.Second)
 				}
 
 				if retry > flags.MaxRetries {
@@ -147,7 +156,7 @@ func runPostFallback(websocketEndpoint string, interval float64, onRestartRequir
 
 	reportTicker := time.NewTicker(time.Duration(interval * float64(time.Second)))
 	defer reportTicker.Stop()
-	reconnectTicker := time.NewTicker(time.Duration(flags.ReconnectInterval) * time.Second)
+	reconnectTicker := time.NewTicker(time.Duration(minPositiveInterval(flags.ReconnectInterval)) * time.Second)
 	defer reconnectTicker.Stop()
 
 	for {
@@ -191,7 +200,7 @@ func runV2PullLoop(ctx context.Context, onRestartRequired func()) {
 				return
 			}
 			log.Println("Failed to POST v2 pull:", err)
-			timer := time.NewTimer(time.Duration(flags.ReconnectInterval) * time.Second)
+			timer := time.NewTimer(time.Duration(minPositiveInterval(flags.ReconnectInterval)) * time.Second)
 			select {
 			case <-ctx.Done():
 				timer.Stop()

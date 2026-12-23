@@ -21,7 +21,7 @@ The old upstream installers are retained as `*.upstream-disabled` for review,
 not as executable deployment entry points. Historical release workflows are
 inactive under `.github/upstream-workflows/`. The manual security workflow
 tests and compiles only; it does not install, publish or change a remote host.
-Use Go 1.27.3 and the pinned module sums.
+Use Go 1.27.5 and the pinned module sums.
 
 The workspace 2026-10-24 report contains baseline/fixed evidence. Linux tests
 use temporary files and loopback listeners; raw ICMP requires an OS capability

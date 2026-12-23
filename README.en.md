@@ -39,7 +39,7 @@ Default reporting is every three seconds, reconnection every five seconds and in
 
 Change endpoints/tokens through a scoped maintenance operation with a snapshot and new credential verification. A revoked old token cannot be restored by copying its old config. Agent maintenance does not authorize changes to Server, tunnels, proxies or SSH.
 
-Use Go 1.27.3 and locked module sums for development. Tests, simulated agents and cross-compilation have distinct evidence limits. See [SECURITY.md](SECURITY.md), [CHANGELOG](CHANGELOG.md) and [release notes](RELEASE-0.1.0.md).
+Use Go 1.27.5 and locked module sums for development. Tests, simulated agents and cross-compilation have distinct evidence limits. See [SECURITY.md](SECURITY.md), [CHANGELOG](CHANGELOG.md) and [release notes](RELEASE-0.1.0.md).
 
 ## Upstream and licensing
 

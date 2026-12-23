@@ -69,7 +69,8 @@ func TestRetentionRestartCounterResetAndInvalidIntervals(t *testing.T) {
 	if totals["test"].Tx != 3 || totals["test"].Rx != 7 {
 		t.Fatal("expired history retained or totals lost on restart")
 	}
-	if safeDelta(2, 99) != 0 || safeDelta(99, 2) != 97 {
+	reset, growing := counterTrackState{value: 99}, counterTrackState{value: 2}
+	if reset.advance(2) != 0 || reset.advance(99) != 0 || growing.advance(99) != 97 {
 		t.Fatal("counter reset produced fictitious traffic")
 	}
 	for _, value := range []float64{-1, math.NaN(), math.Inf(1), 1e30} {

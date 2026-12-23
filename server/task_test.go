@@ -18,20 +18,27 @@ func TestICMPPing(t *testing.T) {
 	}
 }
 func TestTCPPing(t *testing.T) {
-	listener, err := net.Listen("tcp4", "127.0.0.1:0")
-	if err != nil {
-		t.Fatal(err)
-	}
-	defer listener.Close()
-	go func() {
-		conn, err := listener.Accept()
-		if err == nil {
-			conn.Close()
-		}
-	}()
-	result := measureProbe(context.Background(), ProbeTask{ID: 1, Type: "tcp", Target: listener.Addr().String(), TimeoutMs: 1000})
-	if result.Status != "ok" || result.Value < 0 {
-		t.Fatalf("loopback TCP: %#v", result)
+	for _, tc := range []struct{ network, addr string }{{"tcp4", "127.0.0.1:0"}, {"tcp6", "[::1]:0"}} {
+		t.Run(tc.network, func(t *testing.T) {
+			listener, err := net.Listen(tc.network, tc.addr)
+			if err != nil && tc.network == "tcp6" {
+				t.Skipf("IPv6 loopback unavailable: %v", err)
+			}
+			if err != nil {
+				t.Fatal(err)
+			}
+			defer listener.Close()
+			go func() {
+				conn, err := listener.Accept()
+				if err == nil {
+					conn.Close()
+				}
+			}()
+			result := measureProbe(context.Background(), ProbeTask{ID: 1, Type: "tcp", Target: listener.Addr().String(), TimeoutMs: 1000})
+			if result.Status != "ok" || result.Value < 0 {
+				t.Fatalf("loopback TCP: %#v", result)
+			}
+		})
 	}
 }
 func TestHTTPPing(t *testing.T) {
