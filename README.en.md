@@ -4,7 +4,7 @@ The host collector for May Monitor: CPU, memory, disk and network telemetry, rep
 
 [简体中文](readme.md) · [Releases](https://github.com/mxh110708/may-monitor-agent/releases/latest) · [Operations](docs/OPERATIONS.zh-CN.md) · [Configuration](docs/CONFIGURATION.zh-CN.md)
 
-The documentation baseline is **0.1.0**, paired with [May Monitor Server 0.1.0](https://github.com/mxh110708/may-monitor-server). Linux amd64 is the runtime acceptance target. Linux arm64 and Windows amd64 builds do not establish native service/permission acceptance.
+The documentation baseline is **0.1.1**, paired with [May Monitor Server 0.1.1](https://github.com/mxh110708/may-monitor-server). Linux amd64 is the runtime acceptance target. Linux arm64 and Windows amd64 builds do not establish native service/permission acceptance.
 
 Remote control and auto-update are disabled by default. The remote-control switch covers terminals, commands, files, startup configuration and version switching. Neither capability is needed for ordinary monitoring.
 
@@ -39,7 +39,7 @@ Default reporting is every three seconds, reconnection every five seconds and in
 
 Change endpoints/tokens through a scoped maintenance operation with a snapshot and new credential verification. A revoked old token cannot be restored by copying its old config. Agent maintenance does not authorize changes to Server, tunnels, proxies or SSH.
 
-Use Go 1.27.5 and locked module sums for development. Tests, simulated agents and cross-compilation have distinct evidence limits. See [SECURITY.md](SECURITY.md), [CHANGELOG](CHANGELOG.md) and [release notes](RELEASE-0.1.0.md).
+Use Go 1.27.5 and locked module sums for development. Tests, simulated agents and cross-compilation have distinct evidence limits. See [SECURITY.md](SECURITY.md), [CHANGELOG](CHANGELOG.md) and [release notes](RELEASE-0.1.1.md).
 
 ## Upstream and licensing
 

@@ -6,13 +6,13 @@ May Monitor 的主机采集端：采集 CPU、内存、磁盘和流量，向指�
 
 ## 当前范围
 
-文档基线为 **0.1.0**，配套 [Server 0.1.0](https://github.com/mxh110708/may-monitor-server)。Linux amd64 是运行验收目标；Linux arm64 和 Windows amd64 附件属于交叉编译范围，不能视为对应平台服务安装及权限均已验收。
+文档基线为 **0.1.1**，配套 [Server 0.1.1](https://github.com/mxh110708/may-monitor-server)。Linux amd64 是运行验收目标；Linux arm64 和 Windows amd64 附件属于交叉编译范围，不能视为对应平台服务安装及权限均已验收。
 
 远程控制与自动更新**默认关闭**，前者同时限制终端、命令、文件、启动配置和版本切换。正常采集和探测不要求开启这些功能；不要复制旧上游示例把它们改成 false。
 
 ## 推荐安装
 
-通过 [May VPS Deploy](https://github.com/mxh110708/may-vps-deploy) 的实例维护安装固定 Agent。先核对 SSH 主机、HTTPS Server 安装 UUID 及节点 Token，再建立专用用户、私有配置和独立 systemd 服务。
+通过 [May VPS Manager](https://github.com/mxh110708/may-vps-manager) 的实例维护安装固定 Agent。先核对 SSH 主机、HTTPS Server 安装 UUID 及节点 Token，再建立专用用户、私有配置和独立 systemd 服务。
 
 手动运维先从同次 Release 取得程序和 SHA-256，创建专用账户与私密配置。示例字段全部为占位符，不可直接当作凭据使用：
 
