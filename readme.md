@@ -1,6 +1,6 @@
 # May Monitor Agent
 
-May Monitor 的主机采集端：采集 CPU、内存、磁盘和流量，向指定 Server 回传指标，并执行已配置的网络探测。它不是 Deploy 控制端、Web 后台或代理客户端。
+May Monitor 的主机采集端：采集 CPU、内存、磁盘和流量，向指定 Server 回传指标，并执行已配置的网络探测。它不是 Manager 控制端、Web 后台或代理客户端。
 
 [English](README.en.md) · [发行版](https://github.com/mxh110708/may-monitor-agent/releases/latest) · [安装与维护](docs/OPERATIONS.zh-CN.md) · [参数](docs/CONFIGURATION.zh-CN.md) · [安全边界](SECURITY.md)
 
@@ -9,6 +9,14 @@ May Monitor 的主机采集端：采集 CPU、内存、磁盘和流量，向指�
 文档基线为 **0.1.1**，配套 [Server 0.1.1](https://github.com/mxh110708/may-monitor-server)。Linux amd64 是运行验收目标；Linux arm64 和 Windows amd64 附件属于交叉编译范围，不能视为对应平台服务安装及权限均已验收。
 
 远程控制与自动更新**默认关闭**，前者同时限制终端、命令、文件、启动配置和版本切换。正常采集和探测不要求开启这些功能；不要复制旧上游示例把它们改成 false。
+
+## 先选择操作
+
+| 情况 | 做法 |
+| --- | --- |
+| 首次接入 | 在 Server 创建节点，确认主控 UUID、节点 UUID 和专属令牌。安装后检查报告时间和任务成员。 |
+| 已安装，准备升级 | 走组件升级并保留受管配置。若只需换端点或令牌，使用配置维护。 |
+| 在原节点重装 | 先确认旧 Agent 离线，沿用原节点身份，检查历史与新报告是否连续。 |
 
 ## 推荐安装
 

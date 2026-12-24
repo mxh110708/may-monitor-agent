@@ -10,7 +10,9 @@ Remote control and auto-update are disabled by default. The remote-control switc
 
 ## Setup
 
-Prefer [Deploy](https://github.com/mxh110708/may-vps-deploy) for managed installation. Verify the SSH host, HTTPS origin, Server UUID and this node's token before writing a protected configuration and starting a dedicated service.
+Prefer [Manager](https://github.com/mxh110708/may-vps-manager) for managed installation. Verify the SSH host, HTTPS origin, Server UUID and this node's token before writing a protected configuration and starting a dedicated service.
+
+Register a new node before first installation. For a reinstall, confirm the previous Agent is offline and reuse its node identity. Manager 1.0.1 preserves the managed configuration during upgrades. Check at least three online observations with advancing timestamps for a running Agent. A stopped Agent remains stopped. Verify membership in each intended probe task separately.
 
 For manual operation, verify the exact release artifact and checksum, create a dedicated account and a private config file:
 

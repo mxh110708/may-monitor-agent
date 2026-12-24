@@ -1,14 +1,22 @@
 # Agent 安装、维护与构建
 
-基线：0.1.0。先阅读[首页](../readme.md)和[参数](CONFIGURATION.zh-CN.md)。本手册以 Debian 12／13 amd64 的受管运行范围为主；Windows 交叉编译不代表服务安装已验收。
+基线：0.1.1。先阅读[首页](../readme.md)和[参数](CONFIGURATION.zh-CN.md)。本手册以 Debian 12／13 amd64 的受管运行范围为主；Windows 交叉编译不代表服务安装已验收。
 
 ## 受管安装
 
 1. 在 Server 创建节点，取得该节点专用 Token；确认 HTTPS 和安装 UUID。
-2. 在 Deploy 选择正确 SSH 实例，核对指纹和组件归属。未知或不完整布局不能当成已受管实例。
+2. 在 Manager 选择正确 SSH 实例，核对指纹和组件归属。未知或不完整布局不能当成已受管实例。
 3. 审阅固定 Agent 资产、摘要、账户、私密配置和独立服务。默认关闭远程控制和自动更新。
 4. 写入前先通过 Server 的专用凭据核验确认 Client UUID 与 Server UUID，不能以匿名主页可访问替代。
 5. 启动后观察连续新报告和历史。系统信息／采样间隔是不同字段，首次信息等待不应误判为零负载。
+
+### 受管升级和重装
+
+[Manager 1.0.1](https://github.com/mxh110708/may-vps-manager/blob/main/docs/MONITOR-OPERATIONS.zh-CN.md) 就地升级时沿用远端受管配置。启用中的 Agent 须核对节点身份，至少三次在线采样且报告时间有推进。原来停用的服务保留停用状态。需要修改地址或令牌时单独维护配置。
+
+重装时先确认原 Agent 离线，再用原节点 UUID 所属的有效令牌。新建同名节点会产生新身份。新节点还要在 Web 检查参与的探测任务。
+
+新装或通过该版本升级的单元使用 `journalctl -u may-monitor-agent.service --since '15 minutes ago' --no-pager` 查近期日志。旧 `logs/service.log` 保留在原机，不再进入新快照。分享日志前删除凭据与实例信息。
 
 ## 手动运行与权限
 
